@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The branches at dimensions two, three and four match the switch from core to unrestricted atom estimates. The common graph target mean exceeds the truncation threshold.",
+      "clause": "strict-rate-gap",
+      "conclusion": "The conclusion is a strict comparison between the explicit atomic upper rate and the logarithm of the graph growth constant.",
+      "definitions": "The Poisson tail is one minus the finite lower sum times the negative exponential. The entropy and endpoint rates agree term by term with Appendix A.",
+      "dependencies": "Exact rational exponential and logarithm bounds independently certify the nine finite margins. The proof then compares the two rates analytically in all dimensions from eleven onward.",
+      "hypotheses": "The two small dimensions use the specified fraction triples. All higher dimensions use the unrestricted upper bound with beta equal to dimension minus two over twice dimension.",
+      "nonvacuity": "The conditioned mean tends to dimension plus one at positive parameter tending to zero and increases unboundedly. Lemma A.3 identifies its unique crossing.",
+      "quantifiers": "The graph dimension is an arbitrary integer at least two and the rate inequality is asserted for every positive conditioned-Poisson parameter solving the source equation.",
+      "scope_and_credit": "This is Dubin and Peled Appendix A.2, which proves the rate separation needed by Proposition 5.2 and the unrestricted count bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd1d56973cd318d4ad3f8148449b4fa362953fe18dd2c9c2f7b947cb6e86dafb",
+  "repository": "lean4human/L4H-20261215-054926-2FFC-StrictAtomicGraphGrowthRateGap",
+  "reviewer_operation": "site-review-_46P73z9-Fg2C6rQZdVMDMZMxOFRfaot_55Z1mWR63Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The graph dimension is an arbitrary integer at least two and the rate inequality is asserted for every positive conditioned-Poisson parameter solving the source equation. The conclusion is a strict comparison between the explicit atomic upper rate and the logarithm of the graph growth constant. Exact rational exponential and logarithm bounds independently certify the nine finite margins. The proof then compares the two rates analytically in all dimensions from eleven onward. This is Dubin and Peled Appendix A.2, which proves the rate separation needed by Proposition 5.2 and the unrestricted count bound.",
+  "source_digest": "91f70b4fd83cef58504c5c0c4fa43b8e09a1bb8d1425dd6d380f125bc7391c65",
+  "target_id": "proposition"
+}

@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "We have proved log bd−ud >0 for every fixed d≥2.",
+      "id": "strict-rate-gap",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ x : ℝ, meanEq d x →\n    let b : ℝ := (2*d/Real.exp 1)^d * (Real.exp x * tailProb (d+1) x) / x^(2*d)\n    upperRate d < Real.log b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a2eaad2041b6be894240097e340ecb4ddaec0ea2",
+  "reading": {
+    "en": {
+      "contribution": "The upper growth rate of the atomic families is strictly below the logarithmic graph growth rate in every dimension from two onward.",
+      "credit": "Dubin and Peled establish the strict inequality in the proof of Proposition 5.2.",
+      "motivation": "The gap gives exponential decay in the ratio of the two counts.",
+      "statement": "For every integer $d\\ge2$, the strict comparison $u_d<\\log b_d$ holds.",
+      "title": "Strict gap between atomic and graph growth rates"
+    },
+    "zh": {
+      "contribution": "从二维起，每个维数下原子族的对数增长率上界都严格小于相应的图计数对数增长率。",
+      "credit": "Dubin 和 Peled 在命题 5.2 的证明中给出这一不等式。",
+      "motivation": "严格间隔保证两种计数的比值指数衰减。",
+      "statement": "每个整数 $d\\ge2$ 都满足 $u_d<\\log b_d$。",
+      "title": "原子族与图的增长率严格间隔"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FFC-StrictAtomicGraphGrowthRateGap",
+  "review_scope": {
+    "boundary_cases": "Dimensions two and three have distinct tuned parameters. The general formula starts at four.",
+    "correspondence": {
+      "conclusion": "For every integer $d\\ge2$, the strict comparison $u_d<\\log b_d$ holds.",
+      "correspondence": "The three branches substitute the parameter triples of page twenty one into the endpoint maxima. The positive solution defines the lower growth constant as in Lemma A.3.",
+      "definitions": "Fix an integer $d\\ge2$. For $0<a,\\beta<1/2$ and $x>0$ put $h(u)=(d-1)\\frac{u}{1-u}\\log u-2\\log(1-u)$, $\\eta=\\max\\{h(\\beta),h(2\\beta)\\}$, $H(u)=-u\\log u-(1-u)\\log(1-u)$, $\\Psi(u)=-(d-1)H(u)-\\log((d+1)!)+u(1+x+\\eta)+(1-u)((d+1)\\log(d+1)-d+\\log(e^x-1-x)-(d+1)\\log x)$, $U=\\max\\{\\Psi(a),\\Psi(2a)\\}$. Set $u_d=U$ at $(\\beta,a,x)=(1/25,1/12,7/4)$ for $d=2$ and $(1/7,1/6,5/2)$ for $d=3$. For $d\\ge4$ take $\\beta=(d-2)/(2d)$ and $u_d=1-\\log((d+1)!)+\\eta$. Use $\\pi_j(t)=1-e^{-t}\\sum_{i<j}t^i/i!$, $t>0$, $t\\pi_d(t)/\\pi_{d+1}(t)=2d$, $b_d=(2d/e)^d e^t\\pi_{d+1}(t)/t^{2d}$.",
+      "hypotheses": "Each positive solution of the conditional mean equation in dimension at least two.",
+      "reviewer": "site-review-_46P73z9-Fg2C6rQZdVMDMZMxOFRfaot_55Z1mWR63Q",
+      "scope": "Appendix A.2, pp. 21 and 22, Strict growth rate comparison",
+      "source_statement": "We have proved log bd−ud >0 for every fixed d≥2."
+    },
+    "dependencies": "Real logarithm, exponential, factorial and finite sums.",
+    "domains": "Natural dimensions and positive real roots.",
+    "nonvacuity": "Lemma A.3 supplies the unique positive solution for each dimension.",
+    "preparer": "site-publication-a2eaad2041b6be894240097e340ecb4ddaec0ea2",
+    "reviewer": "site-review-_46P73z9-Fg2C6rQZdVMDMZMxOFRfaot_55Z1mWR63Q",
+    "source_sha256": "91f70b4fd83cef58504c5c0c4fa43b8e09a1bb8d1425dd6d380f125bc7391c65",
+    "target_digest": "ef835fd9fbd7d0b0e35bb017f5257817ef82b76014e45dec2958db4cbca5aa33"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "Appendix A.2, pp. 21 and 22, Strict growth rate comparison",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled establish the strict inequality in the proof of Proposition 5.2.",
+    "revision": "a2eaad2041b6be894240097e340ecb4ddaec0ea2",
+    "sha256": "91f70b4fd83cef58504c5c0c4fa43b8e09a1bb8d1425dd6d380f125bc7391c65"
+  },
+  "source_digest": "91f70b4fd83cef58504c5c0c4fa43b8e09a1bb8d1425dd6d380f125bc7391c65",
+  "sources": {
+    "README.md": {
+      "sha256": "91f70b4fd83cef58504c5c0c4fa43b8e09a1bb8d1425dd6d380f125bc7391c65"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def tailProb (j : ℕ) (x : ℝ) : ℝ :=\n  1 - Real.exp (-x) * ∑ i ∈ Finset.range j, x^i / Nat.factorial i\n\ndef meanEq (d : ℕ) (x : ℝ) : Prop :=\n  0 < x ∧ x * tailProb d x / tailProb (d+1) x = 2 * (d : ℝ)\n\nnoncomputable def correction (d : ℕ) (u : ℝ) : ℝ :=\n  ((d : ℝ)-1)*u/(1-u)*Real.log u - 2*Real.log (1-u)\n\nnoncomputable def etaBound (d : ℕ) (b : ℝ) : ℝ :=\n  max (correction d b) (correction d (2*b))\n\nnoncomputable def entropyTerm (u : ℝ) :=\n  -u*Real.log u - (1-u)*Real.log (1-u)\n\nnoncomputable def psiBound (d : ℕ) (x η u : ℝ) : ℝ :=\n  -((d : ℝ)-1)*entropyTerm u - Real.log (Nat.factorial (d+1)) + u*(1+x+η) +\n  (1-u)*(((d : ℝ)+1)*Real.log (d+1) - d + Real.log (Real.exp x - 1 - x) -\n    ((d : ℝ)+1)*Real.log x)\n\nnoncomputable def upperRate (d : ℕ) : ℝ :=\n  if d = 2 then\n    let f := psiBound d (7/4) (etaBound d (1/25))\n    max (f (1/12)) (f (1/6))\n  else if d = 3 then\n    let f := psiBound d (5/2) (etaBound d (1/7))\n    max (f (1/6)) (f (1/3))\n  else 1 - Real.log (Nat.factorial (d+1)) + etaBound d (((d : ℝ)-2)/(2*d))\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ x : ℝ, meanEq d x →\n    let b : ℝ := (2*d/Real.exp 1)^d * (Real.exp x * tailProb (d+1) x) / x^(2*d)\n    upperRate d < Real.log b",
+    "state": "preparing",
+    "target_digest": "ef835fd9fbd7d0b0e35bb017f5257817ef82b76014e45dec2958db4cbca5aa33"
+  },
+  "target_id": "proposition"
+}
