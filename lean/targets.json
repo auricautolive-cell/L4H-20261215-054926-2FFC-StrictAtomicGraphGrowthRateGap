@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ef835fd9fbd7d0b0e35bb017f5257817ef82b76014e45dec2958db4cbca5aa33",
-      "source": {
-        "revision": "a2eaad2041b6be894240097e340ecb4ddaec0ea2",
-        "path": "README.md",
-        "sha256": "91f70b4fd83cef58504c5c0c4fa43b8e09a1bb8d1425dd6d380f125bc7391c65",
-        "authors": [
-          "Oren Dubin",
-          "Yuval Peled"
-        ],
-        "locator": "Appendix A.2, pp. 21 and 22, Strict growth rate comparison",
-        "prior_credit": "Dubin and Peled establish the strict inequality in the proof of Proposition 5.2."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $d\\ge2$, the strict comparison $u_d<\\log b_d$ holds.",
@@ -36,7 +23,44 @@
           "title": "原子族与图的增长率严格间隔",
           "value": "严格间隔保证两种计数的比值指数衰减。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Dimensions two and three have distinct tuned parameters. The general formula starts at four.",
+        "correspondence": {
+          "conclusion": "For every integer $d\\ge2$, the strict comparison $u_d<\\log b_d$ holds.",
+          "correspondence": "The three branches substitute the parameter triples of page twenty one into the endpoint maxima. The positive solution defines the lower growth constant as in Lemma A.3.",
+          "definitions": "Fix an integer $d\\ge2$. For $0<a,\\beta<1/2$ and $x>0$ put $h(u)=(d-1)\\frac{u}{1-u}\\log u-2\\log(1-u)$, $\\eta=\\max\\{h(\\beta),h(2\\beta)\\}$, $H(u)=-u\\log u-(1-u)\\log(1-u)$, $\\Psi(u)=-(d-1)H(u)-\\log((d+1)!)+u(1+x+\\eta)+(1-u)((d+1)\\log(d+1)-d+\\log(e^x-1-x)-(d+1)\\log x)$, $U=\\max\\{\\Psi(a),\\Psi(2a)\\}$. Set $u_d=U$ at $(\\beta,a,x)=(1/25,1/12,7/4)$ for $d=2$ and $(1/7,1/6,5/2)$ for $d=3$. For $d\\ge4$ take $\\beta=(d-2)/(2d)$ and $u_d=1-\\log((d+1)!)+\\eta$. Use $\\pi_j(t)=1-e^{-t}\\sum_{i<j}t^i/i!$, $t>0$, $t\\pi_d(t)/\\pi_{d+1}(t)=2d$, $b_d=(2d/e)^d e^t\\pi_{d+1}(t)/t^{2d}$.",
+          "hypotheses": "Each positive solution of the conditional mean equation in dimension at least two.",
+          "reviewer": "site-review-_46P73z9-Fg2C6rQZdVMDMZMxOFRfaot_55Z1mWR63Q",
+          "scope": "Appendix A.2, pp. 21 and 22, Strict growth rate comparison",
+          "source_statement": "We have proved log bd−ud >0 for every fixed d≥2."
+        },
+        "dependencies": "Real logarithm, exponential, factorial and finite sums.",
+        "domains": "Natural dimensions and positive real roots.",
+        "evidence": {
+          "audit_sha256": "84278898d38be6971750f3a61eb1e42b97b1cc5db92150ba8dac944a98775f38",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd1d56973cd318d4ad3f8148449b4fa362953fe18dd2c9c2f7b947cb6e86dafb"
+        },
+        "nonvacuity": "Lemma A.3 supplies the unique positive solution for each dimension.",
+        "preparer": "site-publication-a2eaad2041b6be894240097e340ecb4ddaec0ea2",
+        "reviewer": "site-review-_46P73z9-Fg2C6rQZdVMDMZMxOFRfaot_55Z1mWR63Q",
+        "source_sha256": "91f70b4fd83cef58504c5c0c4fa43b8e09a1bb8d1425dd6d380f125bc7391c65",
+        "target_digest": "ef835fd9fbd7d0b0e35bb017f5257817ef82b76014e45dec2958db4cbca5aa33"
+      },
+      "source": {
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "Appendix A.2, pp. 21 and 22, Strict growth rate comparison",
+        "path": "README.md",
+        "prior_credit": "Dubin and Peled establish the strict inequality in the proof of Proposition 5.2.",
+        "revision": "a2eaad2041b6be894240097e340ecb4ddaec0ea2",
+        "sha256": "91f70b4fd83cef58504c5c0c4fa43b8e09a1bb8d1425dd6d380f125bc7391c65"
+      },
+      "state": "ready",
+      "target_digest": "ef835fd9fbd7d0b0e35bb017f5257817ef82b76014e45dec2958db4cbca5aa33"
     }
   }
 }
