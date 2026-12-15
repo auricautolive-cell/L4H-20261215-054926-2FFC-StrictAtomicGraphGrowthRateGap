@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FFC-StrictAtomicGraphGrowthRateGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ef835fd9fbd7d0b0e35bb017f5257817ef82b76014e45dec2958db4cbca5aa33",
+      "source": {
+        "revision": "a2eaad2041b6be894240097e340ecb4ddaec0ea2",
+        "path": "README.md",
+        "sha256": "91f70b4fd83cef58504c5c0c4fa43b8e09a1bb8d1425dd6d380f125bc7391c65",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "Appendix A.2, pp. 21 and 22, Strict growth rate comparison",
+        "prior_credit": "Dubin and Peled establish the strict inequality in the proof of Proposition 5.2."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge2$, the strict comparison $u_d<\\log b_d$ holds.",
+          "title": "Strict gap between atomic and graph growth rates",
+          "value": "The gap gives exponential decay in the ratio of the two counts."
+        },
+        "zh": {
+          "statement": "每个整数 $d\\ge2$ 都满足 $u_d<\\log b_d$。",
+          "title": "原子族与图的增长率严格间隔",
+          "value": "严格间隔保证两种计数的比值指数衰减。"
+        }
+      }
+    }
+  }
 }
